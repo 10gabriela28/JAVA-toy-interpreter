@@ -3,6 +3,8 @@ package interpreter.controller;
 
 import java.util.Set;
 import java.util.Map;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Collection;
 import java.util.stream.Collectors;
 import interpreter.model.value.*;
@@ -18,11 +20,34 @@ public class GarbageCollector {
                 .collect(Collectors.toSet());
     }
 
+    public static Set<Integer> reachableAddresses(Set<Integer> roots, Map<Integer, IValue> heap) {
+        Set<Integer> reachable = new HashSet<>(roots);
+        boolean change;
+        do {
+            change = false;
+            Set<Integer> newAddresses = heap.entrySet().stream()
+                    .filter(e -> reachable.contains(e.getKey()))
+                    .map(Map.Entry::getValue)
+                    .filter(v -> v instanceof RefValue)
+                    .map(v -> ((RefValue) v).address())
+                    .collect(Collectors.toSet());
+
+            for (Integer addr : newAddresses) {
+                if (!reachable.contains(addr)) {
+                    reachable.add(addr);
+                    change = true;
+                }
+            }
+        } while (change);
+        return reachable;
+    }
+
     /** UNSAFE: keeps only the heap entries referred to directly from the SymTable. */
-    public static Map<Integer, IValue> unsafeGarbageCollector(Set<Integer> symTableAddr,
-                                                              Map<Integer, IValue> heap) {
+    public static Map<Integer, IValue> safeGarbageCollector(Set<Integer> symTableAddr,
+                                                            Map<Integer, IValue> heap) {
+        Set<Integer> reachable = reachableAddresses(symTableAddr, heap);
         return heap.entrySet().stream()
-                .filter(e -> symTableAddr.contains(e.getKey()))
+                .filter(e -> reachable.contains(e.getKey()))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 }

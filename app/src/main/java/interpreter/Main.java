@@ -32,13 +32,13 @@ public class Main {
                 Examples.example3,
                 Examples.example4,
                 Examples.example5,
-                Examples.additionalExample,
-                Examples.labExample1,
                 Examples.example6,
                 Examples.example7,
                 Examples.example8,
                 Examples.example9,
-                Examples.example10
+                Examples.example10,
+                Examples.labExample1,
+                Examples.additionalExample
         );
 
         TextMenu menu = new TextMenu();
