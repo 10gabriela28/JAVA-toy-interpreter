@@ -156,7 +156,13 @@ public class Examples {
                                     new NewStmt("a", new VarExp("v")),
                                     new CompStmt(
                                             new PrintStmt(new ReadHeapExp(new VarExp("v"))),
-                                            new PrintStmt(new ReadHeapExp(new ArithExp(ArithOp.ADD, new ReadHeapExp(new VarExp("a")), new ValueExp(new IntValue(5)))))
+                                            new PrintStmt(
+                                                    new ArithExp(
+                                                            ArithOp.ADD,
+                                                            new ReadHeapExp(new ReadHeapExp(new VarExp("a"))),
+                                                            new ValueExp(new IntValue(5))
+                                                    )
+                                            )
                                             )
                             )
 
@@ -213,5 +219,15 @@ public class Examples {
                     )
             )
     );
+
+    public static final IStmt labExample2 = new CompStmt(
+            new VarDeclStmt("a", new IntType()),
+            new CompStmt(
+                    new NewStmt("a", new ValueExp(new IntValue(2))),
+                    new PrintStmt(new VarExp("a"))
+            )
+
+    );
+
 
 }
