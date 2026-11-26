@@ -10,5 +10,5 @@ public interface IRepository {
     void add(PrgState prgstate);
     List<PrgState> getPrgList();
     void setPrgList(List<PrgState> prgList);
-    void logPrgStateExec() throws MyException;
+    void logPrgStateExec(PrgState state) throws MyException;
 }

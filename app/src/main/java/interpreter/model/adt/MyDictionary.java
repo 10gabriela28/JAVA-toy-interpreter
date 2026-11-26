@@ -43,6 +43,13 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override
+    public synchronized IDictionary<K, V> copy(){
+        MyDictionary<K, V> newDict = new MyDictionary<>();
+        newDict.map.putAll(this.map);
+        return newDict;
+    }
+
+    @Override
     public Map<K, V> toMap() {
         return Map.copyOf(map);
     }
