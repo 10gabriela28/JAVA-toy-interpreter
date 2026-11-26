@@ -24,10 +24,10 @@ public class Repository implements IRepository {
         this.logFilePath = logFilePath;
     }
 
-    @Override
-    public PrgState getCrtPrg() {
-        return prgList.get(currPos);
-    }
+//    @Override
+//    public PrgState getCrtPrg() {
+//        return prgList.get(currPos);
+//    } <- PURGED.
 
     @Override
     public void setPrgList(List<PrgState> newPrgList){

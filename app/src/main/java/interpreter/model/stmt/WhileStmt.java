@@ -1,16 +1,18 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
+
 import interpreter.exceptions.*;
 import interpreter.model.exp.*;
 import interpreter.model.value.*;
-import interpreter.model.adt.*;
 import interpreter.model.PrgState;
 
 
 public record WhileStmt(IExp cond, IStmt body) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var heap = state.getHeap();
         var exeStack = state.getExeStack();
@@ -25,7 +27,7 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt {
             exeStack.push(body);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

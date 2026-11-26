@@ -1,9 +1,11 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
+
 import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
-import interpreter.model.type.IType;
 import interpreter.model.type.StringType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
@@ -16,7 +18,7 @@ import java.io.IOException;
 
 public record OpenRFileStmt(IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var fileTable = state.getFileTable();
 
         IValue val = exp.eval(state.getSymTable(), state.getHeap());
@@ -36,7 +38,7 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
             throw new StatementException("Error opening file: " + e.getMessage());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

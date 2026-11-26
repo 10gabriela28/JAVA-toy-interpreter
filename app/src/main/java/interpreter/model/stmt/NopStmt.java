@@ -1,12 +1,14 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.model.PrgState;
 import interpreter.exceptions.MyException;
 
 public class NopStmt implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         return null;
     }
 

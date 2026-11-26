@@ -1,9 +1,10 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
 import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
-import interpreter.model.type.IType;
 import interpreter.model.type.BoolType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.BoolValue;
@@ -12,7 +13,7 @@ import interpreter.exceptions.StatementException;
 
 public record IfStmt(IExp exp, IStmt thenStmt, IStmt elseStmt) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException{
+    public Optional<PrgState> execute(PrgState state) throws MyException{
         var symTable = state.getSymTable();
         var exeStack = state.getExeStack();
 
@@ -29,7 +30,8 @@ public record IfStmt(IExp exp, IStmt thenStmt, IStmt elseStmt) implements IStmt 
         else{
             exeStack.push(elseStmt);
         }
-        return state;
+
+        return Optional.empty();
     }
 
 

@@ -1,6 +1,9 @@
 
 package interpreter.model.stmt;
 
+import java.util.Optional;
+
+
 import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
 import interpreter.model.type.IntType;
@@ -16,7 +19,7 @@ import java.io.IOException;
 
 public record ReadFileStmt(IExp exp, String id) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
 
@@ -47,7 +50,7 @@ public record ReadFileStmt(IExp exp, String id) implements IStmt {
             throw new StatementException("readFile error: " + e.getMessage());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
