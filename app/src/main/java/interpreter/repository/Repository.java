@@ -30,8 +30,8 @@ public class Repository implements IRepository {
 //    } <- PURGED.
 
     @Override
-    public void setPrgList(List<PrgState> newPrgList){
-        this.prgList = newPrgList;
+    public void setPrgList(List<PrgState> newPrgList) {
+        this.prgList = new ArrayList<>(newPrgList);
     }
 
     @Override
@@ -40,8 +40,8 @@ public class Repository implements IRepository {
     }
 
     @Override
-    public List<PrgState> getPrgList(){
-        return prgList;
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(prgList);
     }
 
     @Override
