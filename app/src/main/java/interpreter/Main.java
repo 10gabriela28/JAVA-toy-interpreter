@@ -39,7 +39,8 @@ public class Main {
                 Examples.example10,
                 Examples.labExample1,
                 //Examples.additionalExample
-                Examples.labExample2
+                Examples.labExample2,
+                Examples.example11
         );
 
         TextMenu menu = new TextMenu();

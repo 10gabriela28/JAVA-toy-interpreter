@@ -22,8 +22,11 @@ public class RunExampleCommand extends Command {
         executed = true;
         try {
             controller.allStep();
-        } catch (MyException e) {
-            System.out.println("Error: " + e.getMessage());
+        } catch (MyException | InterruptedException e) {
+            System.out.println(e.getMessage());
+            if (e instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 }

@@ -4,6 +4,7 @@ package interpreter.controller;
 import java.util.ArrayList;
 import java.util.Stack;
 import java.util.List;
+import java.util.Set;
 
 import java.util.Collection;
 
@@ -29,6 +30,14 @@ public class Controller {
         if (display) {
             System.out.println(state);
         }
+    }
+
+    private void collectGarbage(List<PrgState> prgList) {
+        Set<Integer> roots = getAddrFromSymTable(prgList.stream()
+                .flatMap(p -> p.getSymTable().toMap().values().stream())
+                .toList());                                  // the values of ALL SymTables
+        IHeap heap = prgList.getFirst().getHeap();           // shared by all threads
+        heap.setContent(safeGarbageCollector(roots, heap.getContent()));
     }
 
     public Controller(IRepository repo) {
