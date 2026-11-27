@@ -1,13 +1,11 @@
 
 package interpreter.controller;
 
-import java.util.Set;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Collection;
+import java.util.*;
 import java.util.stream.Collectors;
 import interpreter.model.value.*;
+
+import interpreter.model.PrgState;
 
 public class GarbageCollector {
     private GarbageCollector() {}
@@ -42,12 +40,23 @@ public class GarbageCollector {
         return reachable;
     }
 
-    /** UNSAFE: keeps only the heap entries referred to directly from the SymTable. */
     public static Map<Integer, IValue> safeGarbageCollector(Set<Integer> symTableAddr,
                                                             Map<Integer, IValue> heap) {
         Set<Integer> reachable = reachableAddresses(symTableAddr, heap);
         return heap.entrySet().stream()
                 .filter(e -> reachable.contains(e.getKey()))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
+    public static void safeGarbageCollector(List<PrgState> prgList) {
+        if (prgList == null || prgList.isEmpty()) {
+            return;
+        }
+        Set<Integer> allSymTableAddresses = prgList.stream()
+                .flatMap(p -> getAddrFromSymTable(p.getSymTable().toMap().values()).stream())
+                .collect(Collectors.toSet());
+
+        var heap = prgList.get(0).getHeap();
+        heap.setContent(safeGarbageCollector(allSymTableAddresses, heap.getContent()));
     }
 }
