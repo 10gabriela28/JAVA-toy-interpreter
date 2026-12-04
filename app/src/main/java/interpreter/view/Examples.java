@@ -262,5 +262,29 @@ public class Examples {
             )
     );
 
+    // int a; int b; a = 1; b = 1; fork(b = 2; print(b)); print(a);
+
+    public static final IStmt labExample3 = new CompStmt(
+            new VarDeclStmt("a", new IntType()),
+            new CompStmt(
+                    new VarDeclStmt("b", new IntType()),
+                    new CompStmt(
+                            new AssignStmt("a", new ValueExp(new IntValue(1))),
+                            new CompStmt(
+                                    new AssignStmt("b", new ValueExp(new IntValue(1))),
+                                    new CompStmt(
+                                            new ForkStmt(
+                                                    new CompStmt(
+                                                            new AssignStmt("b", new ValueExp(new IntValue(2))),
+                                                            new PrintStmt(new VarExp("b"))
+                                                    )
+                                            ),
+                                            new PrintStmt(new VarExp("a"))
+                                    )
+                            )
+                    )
+            )
+    );
+
 
 }
