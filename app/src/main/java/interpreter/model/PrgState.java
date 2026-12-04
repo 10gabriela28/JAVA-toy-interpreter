@@ -134,6 +134,7 @@ public class PrgState {
                 "Heap: " + heap + "\n";
     }
 
+
     public String toLogString() {
         var sb = new StringBuilder();
         sb.append("Id: ").append(id).append('\n');
