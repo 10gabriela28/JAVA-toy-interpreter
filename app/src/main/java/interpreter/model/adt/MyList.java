@@ -24,12 +24,12 @@ public class MyList<T> implements IList<T> {
 
     @Override
     public synchronized List<T> getContent() {
-        return list;
+        return new ArrayList<>(list);
     }
 
     @Override
     public synchronized List<T> toList() {
-        return list;
+        return new ArrayList<>(list);
     }
 
     @Override

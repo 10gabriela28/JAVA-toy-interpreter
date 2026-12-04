@@ -9,7 +9,7 @@ import interpreter.exceptions.MyException;
 public class NopStmt implements IStmt {
     @Override
     public Optional<PrgState> execute(PrgState state) throws MyException {
-        return null;
+        return Optional.empty();
     }
 
     @Override
