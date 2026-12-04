@@ -126,8 +126,12 @@ public class PrgState {
 
     @Override
     public String toString() {
-        return "Id: " + id + "\nPrgState:\n" + exeStack + "\n" +
-                symTable + "\n" + out + "\n" + fileTable + "\n" + heap + "\n";
+        return "Id: " + id + "\n" +
+                "ExeStack: " + exeStack + "\n" +
+                "SymTable: " + symTable + "\n" +
+                "Out: " + out + "\n" +
+                "FileTable: " + fileTable + "\n" +
+                "Heap: " + heap + "\n";
     }
 
     public String toLogString() {
